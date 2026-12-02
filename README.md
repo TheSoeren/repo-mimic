@@ -109,5 +109,5 @@ For trying the mimic out. All are off by default.
 
 ## Feedback
 
-Found a bug or have an idea? Get in touch through the mod's Thunderstore page and include your
-`BepInEx/LogOutput.log`. Lines from the mod start with `Mimic`.
+Found a bug or have an idea? Open an issue on [GitHub](https://github.com/TheSoeren/repo-mimic/issues)
+and attach your `BepInEx/LogOutput.log`. Lines from the mod start with `Mimic`.
