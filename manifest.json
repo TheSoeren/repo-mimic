@@ -1,0 +1,10 @@
+{
+  "name": "Mimic",
+  "version_number": "1.0.0",
+  "website_url": "",
+  "description": "A monster that hides as loot, bites whoever picks it up, then walks among you wearing their face and voice.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305",
+    "Zehs-REPOLib-4.5.1"
+  ]
+}

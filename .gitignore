@@ -1,0 +1,15 @@
+bin/
+obj/
+build/
+dist/
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/UserSettings/
+unity/*.csproj
+unity/*.sln
+unity/Assets/GameStubs*
+unity/Assets/Plugins*
+unity/Assets/GameAssemblies*
+unity/Assets/ModAssemblies*
+unity/Assets/Mimic*
