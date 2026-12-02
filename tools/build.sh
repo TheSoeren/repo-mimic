@@ -52,7 +52,7 @@ echo "== built: $(ls "$here/build" | grep -v log | tr '\n' ' ')"
 if [ $package = 1 ]; then
   version="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version_number"])' "$here/manifest.json")"
   zip="$here/dist/Mimic-$version.zip"; mkdir -p "$here/dist"; rm -f "$zip"
-  python3 - "$zip" "$here/manifest.json" "$here/README.md" "$here/icon.png" "$here/build/Mimic.dll" "$here/build/mimic.bundle" <<'PY'
+  python3 - "$zip" "$here/manifest.json" "$here/README.md" "$here/CHANGELOG.md" "$here/icon.png" "$here/build/Mimic.dll" "$here/build/mimic.bundle" <<'PY'
 import os, sys, zipfile
 with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:
     for f in sys.argv[2:]: z.write(f, os.path.basename(f))
