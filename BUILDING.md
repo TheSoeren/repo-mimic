@@ -61,5 +61,5 @@ Import `dist/Mimic-<version>.zip` once (Settings → Profile → Import local mo
 
 ## Publishing
 
-`tools/build.sh --package`, then upload `dist/Mimic-<version>.zip` at thunderstore.io (community
+Add an entry to `CHANGELOG.md`, run `tools/build.sh --package`, then upload `dist/Mimic-<version>.zip` at thunderstore.io (community
 R.E.P.O.). Raise `version_number` in `manifest.json` for every upload.
