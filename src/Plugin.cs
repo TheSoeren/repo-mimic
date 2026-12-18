@@ -16,7 +16,7 @@ namespace Mimic
     {
         public const string Guid = "mimic.repolib";
         public const string Name = "Mimic";
-        public const string Version = "1.0.1";
+        public const string Version = "1.1.0";
 
         /// <summary>The asset bundle next to the DLL: the enemy prefab, its EnemySetup and REPOLib EnemyContent.</summary>
         private const string BundleFile = "mimic.bundle";
@@ -45,6 +45,13 @@ namespace Mimic
         internal static ConfigEntry<bool> ChainTransform;
         internal static ConfigEntry<int> FleeAfterHits;
         internal static ConfigEntry<float> FleeSpeed;
+        internal static ConfigEntry<int> ItemHealth;
+        internal static ConfigEntry<float> ItemHitForce;
+        internal static ConfigEntry<float> DazeTime;
+        internal static ConfigEntry<float> SlipFreeTime;
+        internal static ConfigEntry<float> ItemHoldStrength;
+        internal static ConfigEntry<bool> HealOnEscape;
+        internal static ConfigEntry<float> BiteKnockdown;
         internal static ConfigEntry<float> ChargeStamina;
         internal static ConfigEntry<float> StaminaRecovery;
         internal static ConfigEntry<float> TrustTime;
@@ -119,7 +126,7 @@ namespace Mimic
                 "If the bite doesn't kill, the mimic flees and hides as a different item at another spot.");
             RelocateMinDistance = Config.Bind("Behaviour", "RelocateMinDistance", 15f,
                 "When fleeing, the new hiding spot is at least this far from every living player (if such a spot exists).");
-            ShakeTime = Config.Bind("Behaviour", "ShakeTime", 1f,
+            ShakeTime = Config.Bind("Behaviour", "ShakeTime", 0.7f,
                 "The disguised mimic only attacks when grabbed: it shakes this many seconds in the player's hands, then bites.");
             BodyStrength = Config.Bind("Behaviour", "BodyStrength", 2.3f,
                 "Combined grab strength needed to overpower the player form (a base player is 1.0, each strength upgrade +0.2; 2.3 = two players with two upgrades between them). Below this it can't be held.");
@@ -139,6 +146,21 @@ namespace Mimic
             TrustTime = Config.Bind("Behaviour", "TrustTime", 8f,
                 "Seconds it plays teammate (following with its target in sight) before it may run at or attack them.");
             FleeSpeed = Config.Bind("Behaviour", "FleeSpeed", 5.5f, "Running speed of the player form while fleeing.");
+
+            ItemHealth = Config.Bind("Item form", "ItemHealth", 5,
+                "Hard hits (slams, throws, weapons) that kill the mimic in item form, whatever it is disguised as. It never breaks like a normal valuable. Host setting, hot-reloads.");
+            ItemHitForce = Config.Bind("Item form", "ItemHitForce", 5f,
+                "How sudden a knock must be to count as a hit: change of speed in m/s within one physics step. Lower = easier. Host setting, hot-reloads.");
+            DazeTime = Config.Bind("Item form", "DazeTime", 1.5f,
+                "Seconds it lies dazed after its bite misses: it can't move or wriggle free. 0 = runs at once. Host setting, hot-reloads.");
+            SlipFreeTime = Config.Bind("Item form", "SlipFreeTime", 1.75f,
+                "While running, it wriggles out of the hands of anyone holding it with too little strength after this many seconds. Host setting, hot-reloads.");
+            ItemHoldStrength = Config.Bind("Item form", "ItemHoldStrength", 2f,
+                "Combined grab strength that pins it down so it can't wriggle free (a base player is 1.0, each strength upgrade +0.2; 2.0 = two players). Host setting, hot-reloads.");
+            BiteKnockdown = Config.Bind("Item form", "BiteKnockdown", 2.5f,
+                "Seconds a landed bite knocks its victim prone (also with Harmless on). 0 = no knockdown. Host setting, hot-reloads.");
+            HealOnEscape = Config.Bind("Item form", "HealOnEscape", true,
+                "If it gets away and hides as something else, its hits are healed. Host setting, hot-reloads.");
 
             SpeakIntervalMin = Config.Bind("Voice", "SpeakIntervalMin", 5f, "Minimum seconds between voice lines.");
             SpeakIntervalMax = Config.Bind("Voice", "SpeakIntervalMax", 17f, "Maximum seconds between voice lines.");

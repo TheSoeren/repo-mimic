@@ -6,15 +6,23 @@ among you wearing their face and speaking with their voice.**
 ## What it does
 
 ### The disguise
-The mimic hides as a real valuable, somewhere valuables normally spawn. It looks, sells and breaks
-like any other piece of loot, and nothing gives it away until someone picks it up.
+The mimic hides as a real valuable, somewhere valuables normally spawn. It looks and sells like
+any other piece of loot, and nothing gives it away until someone picks it up.
 
 Grab it, and it starts to **thrash in your hands**. A moment later it tears itself free and leaps
 at your face.
 
-- **If the bite kills you,** the mimic becomes you.
-- **If you survive,** it scurries away and hides again, as a different item, somewhere far from
+- **Dodge it:** it aims at your head the moment it starts shaking and can't steer. Notice it in
+  time, duck or step away, and it misses. Throwing it away won't save you.
+- **If the bite lands,** it knocks you down. If it kills you, the mimic becomes you.
+- **If you survive,** it waddles away and hides again, as a different item, somewhere far from
   everyone.
+
+### Killing it
+A dodged bite leaves it **dazed** on the floor for a moment: grab it and slam it. It takes
+**5 hard hits** (slams, throws, weapons), whatever it's pretending to be. Once it recovers it runs;
+you can grab it again, but on your own it wriggles free after a moment, and two players can pin it
+down. If it gets away and hides, it heals.
 
 ### The impostor
 Wearing its victim's body, the mimic rejoins the team:
@@ -68,7 +76,7 @@ the game is running.
 | Setting | Default | |
 |---|---|---|
 | `DisguiseDamage` | 35 | Damage of the bite in item form (players have 100 health). Only a kill lets it take the victim's form. |
-| `ShakeTime` | 1 | Seconds it thrashes in your hands before it bites. |
+| `ShakeTime` | 0.7 | Seconds it thrashes in your hands before it bites: your time to dodge. |
 | `RelocateAfterMiss` | true | If the bite doesn't kill, it flees and hides as a different item. |
 | `RelocateMinDistance` | 15 | Its new hiding spot is at least this far (m) from every player, if possible. |
 | `MoveSpeed` | 2.6 | Walking speed in player form. |
@@ -84,6 +92,17 @@ the game is running.
 | `FleeAfterHits` | 2 | After this many hits it runs away and hides as an item again (0 = never). |
 | `FleeSpeed` | 5.5 | Running speed while fleeing. |
 | `BodyStrength` | 2.3 | Combined grab strength needed to carry it in player form (one player = 1.0, +0.2 per strength upgrade). |
+
+### Item form
+| Setting | Default | |
+|---|---|---|
+| `ItemHealth` | 5 | Hard hits that kill it in item form. |
+| `ItemHitForce` | 5 | How hard a knock must be to count as a hit (lower = easier). |
+| `DazeTime` | 1.5 | Seconds it lies dazed after a dodged bite. |
+| `BiteKnockdown` | 2.5 | Seconds a landed bite knocks you down (0 = off). |
+| `SlipFreeTime` | 1.75 | Seconds before it wriggles out of the hands of a player holding it alone. |
+| `ItemHoldStrength` | 2 | Combined grab strength that pins it down (one player = 1.0, +0.2 per strength upgrade). |
+| `HealOnEscape` | true | If it escapes and hides again, its hits are healed. |
 
 ### Voice
 | Setting | Default | |
