@@ -49,6 +49,15 @@ namespace Mimic
             LastPicked.Clear();
         }
 
+        /// <summary>For the memory log: clips held and their total length in samples.</summary>
+        public static (int clips, long samples) Stats()
+        {
+            int n = 0; long samples = 0;
+            foreach (var list in Clips.Values)
+                foreach (var c in list) if (c) { n++; samples += c.samples; }
+            return (n, samples);
+        }
+
         public static AudioClip Pick(int victimView, int seed)
         {
             if (!Clips.TryGetValue(victimView, out var list) || list.Count == 0) return null;

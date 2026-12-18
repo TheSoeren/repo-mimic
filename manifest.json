@@ -1,6 +1,6 @@
 {
   "name": "Mimic",
-  "version_number": "1.1.0",
+  "version_number": "1.1.2",
   "website_url": "",
   "description": "A monster that hides as loot, bites whoever picks it up, then walks among you wearing their face and voice.",
   "dependencies": [

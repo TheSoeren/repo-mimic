@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.2
+
+- The log now shows the game's memory use at the start of every level, to track down crashes from
+  running out of memory in long sessions.
+
+## 1.1.1
+
+- **Fixed:** if you died crouching, the mimic wearing your body was missing its lower half.
+
 ## 1.1.0
 
 The disguised mimic can now be beaten, but you have to notice it in time.

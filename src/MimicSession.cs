@@ -22,6 +22,8 @@ namespace Mimic
         private bool spawnRolled;         // this level's spawn roll is done
         private int loggedClips;
         private float voiceReportAt;
+        private bool memoryLogged;        // this level's memory line is written
+        private int levelCount;
 
         internal static void Create(ConfigFile config)
         {
@@ -45,7 +47,9 @@ namespace Mimic
                 VoiceBank.Clear();
                 voiceRequestAt = Time.time + 3f;
                 spawnRolled = false;
+                memoryLogged = false;
             }
+            if (!memoryLogged && gen && gen.Generated) { memoryLogged = true; LogMemory(); }
             SpawnTick(gen);
             // Someone who joins mid-level asks the earlier victims for their voices.
             if (voiceRequestAt >= 0f && Time.time >= voiceRequestAt && gen && gen.Generated)
@@ -76,6 +80,24 @@ namespace Mimic
             if (at == null) { Plugin.Log.LogWarning("Mimic: no spot on the navmesh to spawn it."); return; }
             var spawned = Enemies.SpawnEnemy(Plugin.Setup, at.Value, Quaternion.identity, spawnDespawned: true);
             if (spawned == null || spawned.Count == 0) Plugin.Log.LogWarning("Mimic: REPOLib couldn't spawn it.");
+        }
+
+        // ---- memory: one line per level, to tell a leak in the mod from the game's own growth ----------
+
+        private void LogMemory()
+        {
+            const double MB = 1024.0 * 1024.0;
+            long process = 0;
+            try { using (var p = System.Diagnostics.Process.GetCurrentProcess()) process = p.WorkingSet64; }
+            catch { /* not available on every runtime */ }
+            var (clips, samples) = VoiceBank.Stats();
+            Plugin.Log.LogInfo(
+                $"Memory, level {++levelCount} ({Time.realtimeSinceStartup / 60f:0} min in): " +
+                $"process {process / MB:0} MB, " +
+                $"Unity allocated {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() / MB:0} / reserved {UnityEngine.Profiling.Profiler.GetTotalReservedMemoryLong() / MB:0} MB, " +
+                $"graphics {UnityEngine.Profiling.Profiler.GetAllocatedMemoryForGraphicsDriver() / MB:0} MB, " +
+                $"managed {UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong() / MB:0} / heap {UnityEngine.Profiling.Profiler.GetMonoHeapSizeLong() / MB:0} MB, " +
+                $"mimic voices {clips} clip(s) {samples * 4 / MB:0.0} MB, mimic skins alive {Object.FindObjectsByType<MimicSkin>(FindObjectsSortMode.None).Length}.");
         }
 
         // ---- config hot reload ---------------------------------------------------------------
