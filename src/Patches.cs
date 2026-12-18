@@ -27,4 +27,19 @@ namespace Mimic
             Plugin.Log.LogInfo("OnlyMimic: no other enemies in this level.");
         }
     }
+
+    /// <summary>
+    /// Grabbing an enemy shows its name in red (EnemyRigidbody.Update -> ItemInfoUI). For the mimic
+    /// that would give the disguise away: show nothing instead.
+    /// </summary>
+    [HarmonyPatch(typeof(ItemInfoUI), nameof(ItemInfoUI.ItemInfoText))]
+    internal static class HideNamePatch
+    {
+        private static bool Prefix(bool enemy)
+        {
+            if (!enemy) return true;
+            var grabbed = PhysGrabber.instance ? PhysGrabber.instance.grabbedPhysGrabObject : null;
+            return !grabbed || !grabbed.GetComponentInParent<MimicEnemy>();
+        }
+    }
 }

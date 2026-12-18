@@ -16,7 +16,7 @@ namespace Mimic
     {
         public const string Guid = "mimic.repolib";
         public const string Name = "Mimic";
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
 
         /// <summary>The asset bundle next to the DLL: the enemy prefab, its EnemySetup and REPOLib EnemyContent.</summary>
         private const string BundleFile = "mimic.bundle";

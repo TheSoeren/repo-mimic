@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- **Fixed:** grabbing the mimic showed its name, "Mimic", in red like other monsters, giving the
+  disguise away. It now shows nothing.
+
 ## 1.0.0
 
 First release.
