@@ -210,7 +210,7 @@ namespace Mimic
         }
 
         /// <summary>
-        /// The copy is taken mid-motion (a leg lifted mid-step...). The Animator treats the pose it's bound
+        /// The copy is taken mid-motion (a leg lifted mid-step, crouched...). The Animator treats the pose it's bound
         /// in as the default for anything an animation doesn't key, so first put every part back into the
         /// player prefab's resting pose.
         /// </summary>
@@ -241,6 +241,7 @@ namespace Mimic
                 if (!t) continue;
                 t.localRotation = f.localRotation;
                 t.localPosition = f.localPosition;
+                t.localScale = f.localScale; // crouching squashes the legs by scale: copied crouched, they'd stay gone
                 n += 1 + CopyPose(f, t);
             }
             return n;
